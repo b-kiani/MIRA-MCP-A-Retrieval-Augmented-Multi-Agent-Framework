@@ -1,0 +1,3 @@
+dataset,task_name,status,cases_used,train_cases,val_cases,test_cases,train_slices,val_slices,test_slices,test_dice,test_iou,test_loss,publication_positioning
+Brain,BraTS_tumour_segmentation,completed,80.0,51.0,13.0,16.0,255.0,65.0,80.0,0.475,0.475,0.5729926466941834,baseline segmentation/extensibility module; not SOTA claim
+Liver,LiTS_liver_tumour_segmentation,completed_rebuilt_fixed,131.0,83.0,21.0,27.0,830.0,210.0,270.0,0.3827706264222369,0.273978965685648,0.6739659011363983,baseline segmentation/extensibility module; not SOTA claim

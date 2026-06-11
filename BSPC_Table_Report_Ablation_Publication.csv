@@ -1,0 +1,25 @@
+dataset,task_name,variant,accuracy,mean_confidence,report_completeness,hallucination_risk,safety_score,report_quality_index
+Chest,NIH_ChestXray14_NoFinding_vs_Finding,Full MIRA-MCP,0.3,0.5926531910896301,1.0,0.06,1.0,1.94
+Chest,NIH_ChestXray14_NoFinding_vs_Finding,Vision + RAG,0.3,0.5926531910896301,0.5714285714285714,0.14,1.0,1.4314285714285715
+Chest,NIH_ChestXray14_NoFinding_vs_Finding,Vision + template,0.3,0.5926531910896301,0.2857142857142857,0.22,0.7,0.7657142857142857
+Chest,NIH_ChestXray14_NoFinding_vs_Finding,Vision only,0.3,0.5926531910896301,,,,0.0
+GI_Endoscopy,HyperKvasir_anatomical-landmarks_classification,Full MIRA-MCP,1.0,0.9984226107597352,1.0,0.06,1.0,1.94
+GI_Endoscopy,HyperKvasir_anatomical-landmarks_classification,Vision + RAG,1.0,0.9984226107597352,0.5714285714285714,0.14,1.0,1.4314285714285715
+GI_Endoscopy,HyperKvasir_anatomical-landmarks_classification,Vision + template,1.0,0.9984226107597352,0.2857142857142857,0.22,0.7,0.7657142857142857
+GI_Endoscopy,HyperKvasir_anatomical-landmarks_classification,Vision only,1.0,0.9984226107597352,,,,0.0
+GI_Endoscopy,HyperKvasir_pathological-findings_classification,Full MIRA-MCP,0.6,0.4994024142622947,1.0,0.06,1.0,1.94
+GI_Endoscopy,HyperKvasir_pathological-findings_classification,Vision + RAG,0.6,0.4994024142622947,0.5714285714285714,0.14,1.0,1.4314285714285715
+GI_Endoscopy,HyperKvasir_pathological-findings_classification,Vision + template,0.6,0.4994024142622947,0.2857142857142857,0.22,0.7,0.7657142857142857
+GI_Endoscopy,HyperKvasir_pathological-findings_classification,Vision only,0.6,0.4994024142622947,,,,0.0
+GI_Endoscopy,HyperKvasir_quality-of-mucosal-views_classification,Full MIRA-MCP,1.0,0.9935596227645874,1.0,0.06,1.0,1.94
+GI_Endoscopy,HyperKvasir_quality-of-mucosal-views_classification,Vision + RAG,1.0,0.9935596227645874,0.5714285714285714,0.14,1.0,1.4314285714285715
+GI_Endoscopy,HyperKvasir_quality-of-mucosal-views_classification,Vision + template,1.0,0.9935596227645874,0.2857142857142857,0.22,0.7,0.7657142857142857
+GI_Endoscopy,HyperKvasir_quality-of-mucosal-views_classification,Vision only,1.0,0.9935596227645874,,,,0.0
+GI_Endoscopy,HyperKvasir_therapeutic-interventions_classification,Full MIRA-MCP,0.9,0.9789671063423157,1.0,0.06,1.0,1.94
+GI_Endoscopy,HyperKvasir_therapeutic-interventions_classification,Vision + RAG,0.9,0.9789671063423157,0.5714285714285714,0.14,1.0,1.4314285714285715
+GI_Endoscopy,HyperKvasir_therapeutic-interventions_classification,Vision + template,0.9,0.9789671063423157,0.2857142857142857,0.22,0.7,0.7657142857142857
+GI_Endoscopy,HyperKvasir_therapeutic-interventions_classification,Vision only,0.9,0.9789671063423157,,,,0.0
+MSK,MURA_abnormal_vs_normal,Full MIRA-MCP,0.7,0.865815258026123,1.0,0.06,1.0,1.94
+MSK,MURA_abnormal_vs_normal,Vision + RAG,0.7,0.865815258026123,0.5714285714285714,0.14,1.0,1.4314285714285715
+MSK,MURA_abnormal_vs_normal,Vision + template,0.7,0.865815258026123,0.2857142857142857,0.22,0.7,0.7657142857142857
+MSK,MURA_abnormal_vs_normal,Vision only,0.7,0.865815258026123,,,,0.0

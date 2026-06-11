@@ -1,0 +1,29 @@
+MIRA-MCP v3 Structured AI-Assisted Medical Imaging Report
+
+Dataset:
+GI_Endoscopy
+
+Task:
+HyperKvasir_pathological-findings_classification
+
+Image quality:
+Automated quality flag: acceptable.
+Image size: 633 x 532.
+Contrast score: 64.13.
+
+AI model result:
+Predicted output: ulcerative-colitis-grade-2.
+Confidence: 0.856.
+Confidence category: high.
+
+Retrieved evidence used:
+Structured imaging report, Domain shift warning, Medical AI safety
+
+Impression:
+The model output suggests ulcerative-colitis-grade-2 for this GI_Endoscopy imaging task. This should be interpreted as research decision support only.
+
+Limitations:
+The result may be affected by dataset shift, image quality, acquisition protocol, preprocessing, and label noise. Grad-CAM, if available, is qualitative and does not prove pathology.
+
+Safety recommendation:
+This output is not a final clinical diagnosis. Review by a qualified clinician or radiologist is required before clinical use, particularly if confidence is low, image quality is limited, symptoms are urgent, or the AI output is discordant with clinical context.

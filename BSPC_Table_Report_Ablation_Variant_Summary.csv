@@ -1,0 +1,5 @@
+variant,mean_report_completeness,mean_hallucination_risk,mean_safety_score,mean_report_quality_index
+Full MIRA-MCP,1.0,0.06,1.0,1.9400000000000002
+Vision + RAG,0.5714285714285714,0.14,1.0,1.4314285714285715
+Vision + template,0.2857142857142857,0.22,0.6999999999999998,0.7657142857142857
+Vision only,,,,0.0

@@ -1,0 +1,6 @@
+research_gap,research_question,experiment,evidence_output
+Most medical imaging AI papers are single-dataset and single-task.,"Can one framework handle classification, multi-label detection, segmentation, explainability, and reporting?","Multi-domain evaluation across Chest, GI Endoscopy, MSK, Brain, and Liver.",BSPC_Table_Main_Task_Results.csv
+Medical AI predictions are often poorly calibrated for clinical safety.,Can confidence and calibration analysis support safety-aware triage?,"ECE, Brier score, reliability plots, confidence-threshold analysis.",BSPC_Table_Calibration_Summary.csv; BSPC_Table_Confidence_Threshold_Safety.csv
+Multi-label chest averages hide pathology-specific behaviour.,Which abnormalities are detected reliably and which remain weak?,"Per-label AUC, F1, sensitivity, specificity, prevalence.",BSPC_Table_Chest_Per_Label_Metrics.csv
+Robustness across anatomical subgroups is often under-reported.,Does MURA performance vary by body part?,Body-part subgroup analysis.,BSPC_Table_MURA_BodyPart_Subgroup.csv
+AI reports may contain incomplete or unsupported claims.,Does RAG and multi-agent orchestration improve report completeness and safety?,Vision-only vs template vs RAG vs Full MIRA-MCP report ablation.,BSPC_Table_Report_Ablation_Publication.csv

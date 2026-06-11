@@ -1,0 +1,8 @@
+dataset,root,exists,total_files,image_files,csv_files,nifti_files,dicom_files,extensions,first_level_dirs
+Brain,D:\Datasets\Brain,True,8860,8857,0,8857,0,"{"".nii.gz"": 8857}","[""training_data1_v2"", ""validation_data""]"
+Cardio,D:\Datasets\Cardio,True,1053,750,0,750,0,"{"".nii"": 750}","[""testing"", ""training""]"
+Chest,D:\Datasets\Chest,True,119623,119590,12,0,0,"{"".png"": 119590}","[""images"", ""IU X-ray"", ""LongTailCXR"", ""NIH ChestX-ray14"", ""PruneCXR""]"
+GI_Endoscopy,D:\Datasets\ENT,True,112564,112108,60,0,0,"{"".jpg"": 112079, "".png"": 29}","[""hyper-kvasir""]"
+Liver,D:\Datasets\Liver,True,176180,176176,4,262,0,"{"".nii"": 262, "".png"": 175914}","[""LiTS(train_test)"", ""Liver and Liver Tumor Segmentation""]"
+MSK,D:\Datasets\MSK,True,53122,47501,4,0,0,"{"".jpeg"": 7438, "".jpg"": 54, "".png"": 40009}","[""BTXRD-Data"", ""MURA-v1.1""]"
+CTMR_DA,D:\Datasets\CT_MR_2D Dataset_DA-master,False,0,0,0,0,0,{},[]

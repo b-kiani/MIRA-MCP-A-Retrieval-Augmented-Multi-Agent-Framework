@@ -1,0 +1,28 @@
+MIRA-MCP v3 Methods Draft
+
+Study aim:
+This study developed MIRA-MCP v3, a retrieval-augmented multi-agent medical imaging framework for classification, multi-label abnormality detection, segmentation, explainability, and safety-aware structured reporting across multi-organ datasets.
+
+Dataset handling:
+A recursive dataset audit identified image files, NIfTI volumes, DICOM files, and metadata CSVs. Dataset-specific parsers were used to avoid invalid dataset-source classification. NIH ChestX-ray14 was parsed preferentially from Data_Entry_2017.csv and used for No Finding versus Finding classification and 14-pathology multi-label chest abnormality detection. MURA was parsed using official labelled-study CSV files where available for abnormal versus normal musculoskeletal radiograph classification. Hyper-Kvasir was treated as GI endoscopy rather than ENT and parsed using clinically meaningful class folders where available. BraTS-style brain MRI and LiTS-style liver CT datasets were parsed as image-mask segmentation tasks.
+
+Classification:
+Images were resized to 224 x 224, normalised using ImageNet statistics, and trained with transfer learning using resnet18. The final layer was replaced according to task-specific class counts. Training used cross-entropy loss, AdamW optimisation, horizontal flipping, and mild rotation. Metrics included accuracy, balanced accuracy, weighted precision, weighted recall, weighted F1-score, and AUC.
+
+Multi-label chest classification:
+NIH ChestX-ray14 multi-label training used sigmoid outputs and binary cross-entropy loss for thoracic pathology labels. Patient-wise splitting was used when patient identifiers were available. Metrics included macro AUC, micro F1, macro F1, and per-label AUC/F1/support.
+
+Segmentation:
+Brain and liver segmentation were implemented using 2D slice-level U-Net training from NIfTI image-mask pairs. Multiple central slices were sampled per volume. Foreground masks were binarised. The segmentation objective combined BCE loss and Dice loss. Metrics included Dice coefficient and IoU.
+
+Explainability:
+Grad-CAM was generated for classification models to visualise image regions contributing to predictions. These heatmaps were used as qualitative explainability outputs and not as proof of pathology.
+
+Retrieval-augmented multi-agent reporting:
+A TF-IDF retrieval system searched a frozen medical imaging knowledge base covering safety, structured reporting, dataset-specific context, domain shift, and explainability. An MCP-style registry connected image quality checks, model inference, retrieval, and report generation. Agents included Quality Agent, Model Agent, Evidence Agent, Report Agent, and Safety Agent. The final report included image quality, model output, confidence, retrieved context, impression, limitations, and safety recommendations.
+
+Ablation:
+Four variants were compared: vision-only, vision plus template reporting, vision plus RAG reporting, and the full MIRA-MCP multi-agent pipeline. Automatic heuristic scores were generated for report completeness, estimated hallucination risk, and safety score. These heuristic scores are intended for technical comparison and should be supplemented by blinded expert review before clinical claims.
+
+Important limitation:
+The notebook provides a complete technical research pipeline. For journal submission, final experiments should increase epochs, use full datasets, apply official splits where available, report confidence intervals, avoid patient leakage, include external validation, and obtain expert clinical scoring for generated reports.

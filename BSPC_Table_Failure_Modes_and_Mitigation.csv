@@ -1,0 +1,7 @@
+component,observed_issue,likely_reason,mitigation
+Chest binary classification,Moderate AUC and accuracy compared with specialised chest models.,Binary No Finding/Finding label is noisy; many findings are subtle and labels are mined from reports.,"Use per-label analysis, calibration, threshold safety, stronger backbones, and external validation."
+Chest multi-label classification,Macro F1 is low despite macro AUC being acceptable.,Severe class imbalance and fixed 0.5 threshold are suboptimal for rare pathologies.,"Use label-wise threshold optimisation, focal loss, class-balanced sampling, and report AUPRC."
+GI pathology classification,Weighted accuracy is stronger than balanced accuracy.,Class imbalance across pathology categories.,"Report per-class metrics, use class weighting, and merge clinically similar low-frequency classes where justified."
+MURA abnormality classification,Performance varies by anatomical body part.,"Different anatomy, view protocols, and abnormality patterns across upper-limb regions.",Report subgroup results and consider body-part-specific heads.
+Brain/LiTS segmentation,"Dice scores are baseline-level, not SOTA.","Simple 2D U-Net, limited slices, few epochs, binary foreground simplification.","Use stronger 2.5D/3D U-Net, nnU-Net style preprocessing, more epochs, and class-specific masks."
+RAG/MCP reporting,Report quality is assessed with heuristic metrics.,No blinded clinician report scoring yet.,"Add expert scoring for accuracy, completeness, safety, and unsupported claims."

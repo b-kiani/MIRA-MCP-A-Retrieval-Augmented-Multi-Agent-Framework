@@ -1,0 +1,27 @@
+MIRA-MCP v3 Finalisation Methods Draft
+
+This finalisation run continued the MIRA-MCP v3 research pipeline after interruption during training. Previously completed classification and multi-label outputs were loaded from the output directory and were not repeated unless a task had failed.
+
+Classification:
+Completed classification tasks were retained from the v3 run. The MURA/MSK abnormal-versus-normal task was repaired by excluding corrupt Apple metadata files whose names began with ._, which had previously caused image decoding failure. The corrected MURA task was then retrained using the official split where available.
+
+Chest multi-label classification:
+The NIH ChestX-ray14 multi-label experiment was loaded from the previous run. The model used sigmoid outputs and binary cross-entropy loss across 14 thoracic pathology labels. Main outputs included macro AUC, micro F1, macro F1, and per-label AUC/F1/support.
+
+Segmentation:
+Brain and liver segmentation tasks were completed using the stored segmentation manifest. A 2D slice-level U-Net was trained from NIfTI image-mask pairs using central slice sampling. The loss combined BCE and Dice loss. Final segmentation metrics included Dice coefficient and IoU. This is a technical baseline; a stronger journal version should use full-volume or 2.5D/3D segmentation with more slices and longer training.
+
+Explainability:
+Grad-CAM was generated for each completed classification model. Heatmaps were saved as qualitative explainability outputs.
+
+Retrieval-augmented multi-agent reporting:
+A local RAG module retrieved relevant safety, modality, dataset, and reporting context. The MCP-style registry connected image quality assessment, model inference, retrieval, report generation, and safety checking. The final multi-agent report included image quality, model prediction, confidence, retrieved context, impression, limitations, and clinical safety recommendation.
+
+Ablation:
+The finalisation notebook compared vision-only, vision plus template reporting, vision plus RAG, and full MIRA-MCP multi-agent reporting. Automatic heuristic scores were generated for report completeness, estimated hallucination risk, and safety. These heuristic scores should be replaced or supplemented with blinded clinical expert scoring for publication.
+
+Key limitations:
+1. Segmentation is a lightweight 2D baseline rather than full 3D volumetric segmentation.
+2. Report-quality scoring remains heuristic and requires expert validation.
+3. More epochs, stronger backbones, confidence intervals, and external validation are recommended for Q1-level submission.
+4. Any final manuscript must verify dataset licences, official splits, patient-level leakage prevention, and dataset-specific citations.

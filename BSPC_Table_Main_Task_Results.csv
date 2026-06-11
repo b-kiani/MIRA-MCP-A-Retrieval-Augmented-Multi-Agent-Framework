@@ -1,0 +1,10 @@
+domain,task,task_type,n_samples,test_n,primary_metric,primary_score,secondary_metric,secondary_score,accuracy_or_dice,notes
+Chest,NIH_ChestXray14_NoFinding_vs_Finding,classification,112120.0,16818.0,AUC,0.7756847773625007,F1,0.7143750554005912,0.7153644904269235,ResNet18 transfer-learning baseline
+GI_Endoscopy,HyperKvasir_anatomical-landmarks_classification,classification,4104.0,616.0,AUC,0.9979042037809192,F1,0.9895221087610688,0.9902597402597404,ResNet18 transfer-learning baseline
+GI_Endoscopy,HyperKvasir_pathological-findings_classification,classification,2642.0,397.0,AUC,0.9360646333640772,F1,0.7690512274512096,0.7783375314861462,ResNet18 transfer-learning baseline
+GI_Endoscopy,HyperKvasir_quality-of-mucosal-views_classification,classification,1925.0,289.0,AUC,0.9942859664328028,F1,0.9634674126909676,0.9619377162629758,ResNet18 transfer-learning baseline
+GI_Endoscopy,HyperKvasir_therapeutic-interventions_classification,classification,1991.0,299.0,AUC,0.9856375838926174,F1,0.9397952904287484,0.939799331103679,ResNet18 transfer-learning baseline
+MSK,MURA_abnormal_vs_normal,classification,40005.0,3197.0,AUC,0.8759593179403334,F1,0.8138630658435451,0.8154519862370972,ResNet18 transfer-learning baseline
+Chest,NIH_ChestXray14_14label_multilabel,multi-label classification,112120.0,16724.0,macro AUC,0.8343421593983738,micro F1,0.9492901561485632,,14-label chest abnormality detection
+Brain,BraTS_tumour_segmentation,segmentation,80.0,16.0,Dice,0.475,IoU,0.475,0.475,Lightweight 2D U-Net baseline/extensibility module
+Liver,LiTS_liver_tumour_segmentation,segmentation,131.0,27.0,Dice,0.3827706264222369,IoU,0.273978965685648,0.3827706264222369,Lightweight 2D U-Net baseline/extensibility module

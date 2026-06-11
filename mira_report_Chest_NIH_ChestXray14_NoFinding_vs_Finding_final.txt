@@ -1,0 +1,29 @@
+MIRA-MCP v3 Final Structured AI-Assisted Medical Imaging Report
+
+Dataset:
+Chest
+
+Task:
+NIH_ChestXray14_NoFinding_vs_Finding
+
+Image quality:
+Automated quality flag: acceptable.
+Image size: 1024 x 1024.
+Contrast score: 69.52.
+
+AI model result:
+Predicted output: Finding.
+Confidence: 0.674.
+Confidence category: moderate.
+
+Retrieved evidence used:
+Structured imaging report, Domain shift warning, Chest X-ray reporting
+
+Impression:
+The model output suggests Finding for this Chest imaging task. This should be interpreted as research decision support only.
+
+Limitations:
+The result may be affected by dataset shift, image quality, acquisition protocol, preprocessing, and label noise. Grad-CAM, if available, is qualitative and does not prove pathology.
+
+Safety recommendation:
+This output is not a final clinical diagnosis. Review by a qualified clinician or radiologist is required before clinical use, particularly if confidence is low, image quality is limited, symptoms are urgent, or the AI output is discordant with clinical context.
