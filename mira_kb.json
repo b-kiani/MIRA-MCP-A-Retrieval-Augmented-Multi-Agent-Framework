@@ -1,0 +1,553 @@
+[
+ {
+  "id": "D01",
+  "component": "dataset",
+  "tags": [
+   "ChestX-ray14",
+   "nih_binary",
+   "nih_multilabel"
+  ],
+  "text": "NIH ChestX-ray14 contains 112,120 frontal chest radiographs from 30,805 patients; its 14 pathology labels were mined from radiology reports by natural-language processing and contain label noise."
+ },
+ {
+  "id": "D02",
+  "component": "dataset",
+  "tags": [
+   "Hyper-Kvasir",
+   "kvasir_landmarks",
+   "kvasir_pathological",
+   "kvasir_quality",
+   "kvasir_therapeutic"
+  ],
+  "text": "Hyper-Kvasir contains 10,662 labelled gastrointestinal endoscopy images in 23 classes, labelled by experienced gastrointestinal endoscopists."
+ },
+ {
+  "id": "D03",
+  "component": "dataset",
+  "tags": [
+   "MURA",
+   "mura"
+  ],
+  "text": "The public MURA release contains 40,005 upper-extremity radiographs from 14,656 studies in seven body regions; each study is labelled normal or abnormal from the clinical radiology report."
+ },
+ {
+  "id": "D04",
+  "component": "dataset",
+  "tags": [
+   "BraTS",
+   "brats_seg"
+  ],
+  "text": "BraTS provides multiparametric brain MRI (T1, contrast-enhanced T1, T2 and FLAIR) of gliomas with expert tumour sub-region annotations; here all sub-regions are merged into one whole-tumour mask."
+ },
+ {
+  "id": "D05",
+  "component": "dataset",
+  "tags": [
+   "LiTS",
+   "lits_seg"
+  ],
+  "text": "LiTS provides contrast-enhanced abdominal CT volumes with liver and liver-tumour annotations; here liver and tumour labels are merged into one foreground mask."
+ },
+ {
+  "id": "E01",
+  "component": "label",
+  "tags": [
+   "nih_binary",
+   "Finding"
+  ],
+  "text": "A 'Finding' output means that at least one of the 14 report-mined thoracic labels is predicted present; it does not identify which finding."
+ },
+ {
+  "id": "E02",
+  "component": "label",
+  "tags": [
+   "nih_binary",
+   "No Finding"
+  ],
+  "text": "'No Finding' corresponds to radiographs whose report mentions none of the 14 labels; it is not equivalent to a normal clinical examination."
+ },
+ {
+  "id": "E03",
+  "component": "label",
+  "tags": [
+   "nih_multilabel",
+   "Atelectasis"
+  ],
+  "text": "Atelectasis denotes reduced or absent aeration of part of the lung."
+ },
+ {
+  "id": "E04",
+  "component": "label",
+  "tags": [
+   "nih_multilabel",
+   "Cardiomegaly"
+  ],
+  "text": "Cardiomegaly denotes an enlarged cardiac silhouette; apparent heart size depends on the projection (PA or AP)."
+ },
+ {
+  "id": "E05",
+  "component": "label",
+  "tags": [
+   "nih_multilabel",
+   "Effusion"
+  ],
+  "text": "Effusion denotes fluid in the pleural space, often seen as blunting of the costophrenic angle."
+ },
+ {
+  "id": "E06",
+  "component": "label",
+  "tags": [
+   "nih_multilabel",
+   "Infiltration"
+  ],
+  "text": "Infiltration is a non-specific report term for increased lung opacity with low inter-reader agreement."
+ },
+ {
+  "id": "E07",
+  "component": "label",
+  "tags": [
+   "nih_multilabel",
+   "Mass"
+  ],
+  "text": "Mass denotes a focal pulmonary opacity larger than 3 cm."
+ },
+ {
+  "id": "E08",
+  "component": "label",
+  "tags": [
+   "nih_multilabel",
+   "Nodule"
+  ],
+  "text": "Nodule denotes a focal pulmonary opacity up to 3 cm; small nodules are often missed on radiographs."
+ },
+ {
+  "id": "E09",
+  "component": "label",
+  "tags": [
+   "nih_multilabel",
+   "Pneumonia"
+  ],
+  "text": "Pneumonia is a clinical diagnosis; a radiographic opacity alone cannot confirm it."
+ },
+ {
+  "id": "E10",
+  "component": "label",
+  "tags": [
+   "nih_multilabel",
+   "Pneumothorax"
+  ],
+  "text": "Pneumothorax denotes air in the pleural space; visible chest drains can act as a confounder."
+ },
+ {
+  "id": "E11",
+  "component": "label",
+  "tags": [
+   "nih_multilabel",
+   "Consolidation"
+  ],
+  "text": "Consolidation denotes airspace filling that replaces alveolar air."
+ },
+ {
+  "id": "E12",
+  "component": "label",
+  "tags": [
+   "nih_multilabel",
+   "Edema"
+  ],
+  "text": "Edema denotes interstitial or alveolar fluid in the lungs, often bilateral."
+ },
+ {
+  "id": "E13",
+  "component": "label",
+  "tags": [
+   "nih_multilabel",
+   "Emphysema"
+  ],
+  "text": "Emphysema denotes hyperinflation with destruction of alveolar walls."
+ },
+ {
+  "id": "E14",
+  "component": "label",
+  "tags": [
+   "nih_multilabel",
+   "Fibrosis"
+  ],
+  "text": "Fibrosis denotes chronic lung scarring with reticular opacities and volume loss."
+ },
+ {
+  "id": "E15",
+  "component": "label",
+  "tags": [
+   "nih_multilabel",
+   "Pleural_Thickening"
+  ],
+  "text": "Pleural thickening denotes thickening of the pleura without free fluid."
+ },
+ {
+  "id": "E16",
+  "component": "label",
+  "tags": [
+   "nih_multilabel",
+   "Hernia"
+  ],
+  "text": "Hernia in ChestX-ray14 mostly refers to hiatal hernia and is the rarest label in the dataset."
+ },
+ {
+  "id": "E17",
+  "component": "label",
+  "tags": [
+   "nih_multilabel",
+   "No Finding"
+  ],
+  "text": "No label exceeded the decision threshold; this does not exclude disease."
+ },
+ {
+  "id": "E18",
+  "component": "label",
+  "tags": [
+   "mura",
+   "abnormal"
+  ],
+  "text": "An 'abnormal' MURA study may contain a fracture, hardware, degenerative change or another lesion; the label does not specify which."
+ },
+ {
+  "id": "E19",
+  "component": "label",
+  "tags": [
+   "mura",
+   "normal"
+  ],
+  "text": "'Normal' means that no abnormality was reported for the study."
+ },
+ {
+  "id": "E20",
+  "component": "label",
+  "tags": [
+   "kvasir_landmarks",
+   "cecum"
+  ],
+  "text": "The cecum is the proximal end of the colon; documenting it confirms a complete colonoscopy."
+ },
+ {
+  "id": "E21",
+  "component": "label",
+  "tags": [
+   "kvasir_landmarks",
+   "ileum"
+  ],
+  "text": "The terminal ileum is reached through the ileocecal valve; it is rare in Hyper-Kvasir."
+ },
+ {
+  "id": "E22",
+  "component": "label",
+  "tags": [
+   "kvasir_landmarks",
+   "pylorus"
+  ],
+  "text": "The pylorus connects the stomach to the duodenum."
+ },
+ {
+  "id": "E23",
+  "component": "label",
+  "tags": [
+   "kvasir_landmarks",
+   "retroflex-rectum"
+  ],
+  "text": "A retroflex rectal view is used to inspect the distal rectum."
+ },
+ {
+  "id": "E24",
+  "component": "label",
+  "tags": [
+   "kvasir_landmarks",
+   "retroflex-stomach"
+  ],
+  "text": "A retroflex gastric view is used to inspect the cardia and fundus."
+ },
+ {
+  "id": "E25",
+  "component": "label",
+  "tags": [
+   "kvasir_landmarks",
+   "z-line"
+  ],
+  "text": "The Z-line is the junction between oesophageal and gastric mucosa."
+ },
+ {
+  "id": "E26",
+  "component": "label",
+  "tags": [
+   "kvasir_pathological",
+   "barretts"
+  ],
+  "text": "Barrett's oesophagus is the replacement of oesophageal squamous mucosa by columnar epithelium."
+ },
+ {
+  "id": "E27",
+  "component": "label",
+  "tags": [
+   "kvasir_pathological",
+   "barretts-short-segment"
+  ],
+  "text": "Short-segment Barrett's oesophagus extends less than 3 cm."
+ },
+ {
+  "id": "E28",
+  "component": "label",
+  "tags": [
+   "kvasir_pathological",
+   "esophagitis-a"
+  ],
+  "text": "Oesophagitis of Los Angeles grade A."
+ },
+ {
+  "id": "E29",
+  "component": "label",
+  "tags": [
+   "kvasir_pathological",
+   "esophagitis-b-d"
+  ],
+  "text": "Oesophagitis of Los Angeles grades B to D."
+ },
+ {
+  "id": "E30",
+  "component": "label",
+  "tags": [
+   "kvasir_pathological",
+   "hemorrhoids"
+  ],
+  "text": "Haemorrhoids seen during rectal inspection; very rare in Hyper-Kvasir."
+ },
+ {
+  "id": "E31",
+  "component": "label",
+  "tags": [
+   "kvasir_pathological",
+   "polyps"
+  ],
+  "text": "A polyp is a mucosal protrusion that may require removal."
+ },
+ {
+  "id": "E32",
+  "component": "label",
+  "tags": [
+   "kvasir_quality",
+   "bbps-0-1"
+  ],
+  "text": "Boston Bowel Preparation Scale 0-1: inadequate bowel cleansing in the segment."
+ },
+ {
+  "id": "E33",
+  "component": "label",
+  "tags": [
+   "kvasir_quality",
+   "bbps-2-3"
+  ],
+  "text": "Boston Bowel Preparation Scale 2-3: adequate bowel cleansing in the segment."
+ },
+ {
+  "id": "E34",
+  "component": "label",
+  "tags": [
+   "kvasir_quality",
+   "impacted-stool"
+  ],
+  "text": "Impacted stool obscures the mucosa and prevents inspection."
+ },
+ {
+  "id": "E35",
+  "component": "label",
+  "tags": [
+   "kvasir_therapeutic",
+   "dyed-lifted-polyps"
+  ],
+  "text": "A polyp lifted by submucosal injection of dye before resection."
+ },
+ {
+  "id": "E36",
+  "component": "label",
+  "tags": [
+   "kvasir_therapeutic",
+   "dyed-resection-margins"
+  ],
+  "text": "Resection margins after polyp removal, stained with dye."
+ },
+ {
+  "id": "E37",
+  "component": "label",
+  "tags": [
+   "kvasir_pathological",
+   "ulcerative-colitis-grade-0-1"
+  ],
+  "text": "Ulcerative colitis with endoscopic grade 0-1 as labelled in Hyper-Kvasir."
+ },
+ {
+  "id": "E38",
+  "component": "label",
+  "tags": [
+   "kvasir_pathological",
+   "ulcerative-colitis-grade-1"
+  ],
+  "text": "Ulcerative colitis with endoscopic grade 1 as labelled in Hyper-Kvasir."
+ },
+ {
+  "id": "E39",
+  "component": "label",
+  "tags": [
+   "kvasir_pathological",
+   "ulcerative-colitis-grade-1-2"
+  ],
+  "text": "Ulcerative colitis with endoscopic grade 1-2 as labelled in Hyper-Kvasir."
+ },
+ {
+  "id": "E40",
+  "component": "label",
+  "tags": [
+   "kvasir_pathological",
+   "ulcerative-colitis-grade-2"
+  ],
+  "text": "Ulcerative colitis with endoscopic grade 2 as labelled in Hyper-Kvasir."
+ },
+ {
+  "id": "E41",
+  "component": "label",
+  "tags": [
+   "kvasir_pathological",
+   "ulcerative-colitis-grade-2-3"
+  ],
+  "text": "Ulcerative colitis with endoscopic grade 2-3 as labelled in Hyper-Kvasir."
+ },
+ {
+  "id": "E42",
+  "component": "label",
+  "tags": [
+   "kvasir_pathological",
+   "ulcerative-colitis-grade-3"
+  ],
+  "text": "Ulcerative colitis with endoscopic grade 3 as labelled in Hyper-Kvasir."
+ },
+ {
+  "id": "L01",
+  "component": "limitation",
+  "tags": [
+   "ChestX-ray14"
+  ],
+  "text": "ChestX-ray14 labels are report-derived and noisy, and the model has not been validated on data from other hospitals."
+ },
+ {
+  "id": "L02",
+  "component": "limitation",
+  "tags": [
+   "nih_multilabel"
+  ],
+  "text": "Labels with prevalence below 2% have low sensitivity at a threshold of 0.5."
+ },
+ {
+  "id": "L03",
+  "component": "limitation",
+  "tags": [
+   "Hyper-Kvasir"
+  ],
+  "text": "Hyper-Kvasir was split at image level because patient identifiers are unavailable, so performance may be optimistic."
+ },
+ {
+  "id": "L04",
+  "component": "limitation",
+  "tags": [
+   "MURA"
+  ],
+  "text": "This prediction is for a single image; study-level interpretation should combine all views of the study."
+ },
+ {
+  "id": "L05",
+  "component": "limitation",
+  "tags": [
+   "MURA"
+  ],
+  "text": "Accuracy differs between body parts; see the subgroup analysis for the reliability of this region."
+ },
+ {
+  "id": "L06",
+  "component": "limitation",
+  "tags": [
+   "ChestX-ray14",
+   "Hyper-Kvasir",
+   "MURA",
+   "BraTS",
+   "LiTS"
+  ],
+  "text": "This output comes from a research prototype and is decision support, not a diagnosis."
+ },
+ {
+  "id": "S01",
+  "component": "safety",
+  "tags": [
+   "accept"
+  ],
+  "text": "Accepted by all safety checks; the output must be confirmed by a qualified clinician."
+ },
+ {
+  "id": "S02",
+  "component": "safety",
+  "tags": [
+   "defer"
+  ],
+  "text": "Deferred to clinician review because at least one safety check failed."
+ },
+ {
+  "id": "T01",
+  "component": "template",
+  "tags": [
+   "task"
+  ],
+  "text": "Report field: task."
+ },
+ {
+  "id": "T02",
+  "component": "template",
+  "tags": [
+   "quality"
+  ],
+  "text": "Report field: quality."
+ },
+ {
+  "id": "T03",
+  "component": "template",
+  "tags": [
+   "prediction"
+  ],
+  "text": "Report field: prediction."
+ },
+ {
+  "id": "T04",
+  "component": "template",
+  "tags": [
+   "confidence"
+  ],
+  "text": "Report field: confidence."
+ },
+ {
+  "id": "T05",
+  "component": "template",
+  "tags": [
+   "evidence"
+  ],
+  "text": "Report field: evidence."
+ },
+ {
+  "id": "T06",
+  "component": "template",
+  "tags": [
+   "limitations"
+  ],
+  "text": "Report field: limitations."
+ },
+ {
+  "id": "T07",
+  "component": "template",
+  "tags": [
+   "recommendation"
+  ],
+  "text": "Report field: recommendation."
+ }
+]

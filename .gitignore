@@ -1,0 +1,11 @@
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+mira_env/
+mira_revision_outputs*/
+*_executed.ipynb
+*_executed.html
+*.pt
+*.npy
+*.nii
+*.nii.gz
