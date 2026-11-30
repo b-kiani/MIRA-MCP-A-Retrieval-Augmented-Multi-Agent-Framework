@@ -13,3 +13,6 @@ mira_revision_outputs*/
 /benchmarks/mira-additional-runs/
 /benchmarks/mira-spleen/
 /benchmarks/mira-warsaw-*/
+/benchmarks/mira-lits/
+/benchmarks/mira-kvasir-full/
+/outputs/

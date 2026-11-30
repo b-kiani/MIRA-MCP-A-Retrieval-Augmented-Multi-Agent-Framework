@@ -19,10 +19,25 @@ PneumoniaMNIST keeps the release’s validation and test sets. Full training rem
 Use Python with compatible ROCm builds of PyTorch and torchvision for your AMD GPU. Install the notebook and preprocessing dependencies into that same environment.
 
 ```sh
-python -m pip install numpy pandas scikit-learn scipy Pillow nibabel opencv-python nbformat nbclient ipykernel filelock
+python -m pip install numpy pandas scikit-learn scipy Pillow nibabel opencv-python matplotlib nbformat nbclient ipykernel filelock
 python -m ipykernel install --user --name mira-rocm --display-name "Python (MIRA Radeon)"
 python benchmarks/run_mira_expanded_notebook.py --mode quick
 python benchmarks/run_mira_expanded_notebook.py --mode full
 ```
 
 The runner saves its executed notebook and logs under `benchmarks/mira-additional-runs`. It processes the benchmarks in series on the GPU. The quick run checks that the adapters, model training, and evaluation work before the full run.
+
+## Original LiTS and Hyper-Kvasir tasks
+
+The LiTS adapter uses the original case split and liver-plus-tumour target. It processes CT slices without loading a whole scan as floating-point data and evaluates masks using their voxel correspondence. Supply a local directory containing the paired labeled CT and mask files.
+
+The Hyper-Kvasir runner uses the original notebook’s model training, report audit, and labeled-image splits. The pixel audit checks for exact decoded duplicates across those splits and verifies that the two models use the same held-out image IDs. Supply the extracted [Hyper-Kvasir labeled release](https://datasets.simula.no/hyper-kvasir/).
+
+```sh
+python benchmarks/run_mira_lits_notebook.py --dataset /path/to/lits
+python benchmarks/run_mira_kvasir_notebook.py --dataset /path/to/labeled-images
+python benchmarks/audit_decoded_image_overlap.py --dataset /path/to/labeled-images
+python benchmarks/package_mira_kvasir_verification.py
+```
+
+These runners write their executed notebooks and results ZIPs to `outputs/`.
