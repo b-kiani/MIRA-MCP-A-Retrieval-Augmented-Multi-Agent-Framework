@@ -9,3 +9,7 @@ mira_revision_outputs*/
 *.npy
 *.nii
 *.nii.gz
+/benchmarks/mira-additional-inputs/
+/benchmarks/mira-additional-runs/
+/benchmarks/mira-spleen/
+/benchmarks/mira-warsaw-*/

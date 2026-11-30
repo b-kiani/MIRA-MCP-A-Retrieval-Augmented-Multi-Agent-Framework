@@ -341,17 +341,21 @@ def _softmax(z):
 def predict_logits(model, loader, device, amp_ctx):
     import torch
     model.eval(); out, ys = [], []
+    non_blocking = getattr(loader, "pin_memory", True)
     with torch.no_grad():
         for x, y in loader:
             with amp_ctx():
-                z = model(x.to(device, non_blocking=True))
+                z = model(x.to(device, non_blocking=non_blocking))
             out.append(z.float().cpu().numpy()); ys.append(y.numpy())
     return np.concatenate(out), np.concatenate(ys)
 
 
 def make_loader(ds, batch, shuffle, workers, device):
+    from torch import version
     from torch.utils.data import DataLoader
-    kw = dict(batch_size=batch, shuffle=shuffle, num_workers=workers, pin_memory=device.startswith("cuda"))
+    windows_hip = os.name == "nt" and version.hip is not None
+    pin_memory = device.startswith("cuda") and not windows_hip
+    kw = dict(batch_size=batch, shuffle=shuffle, num_workers=workers, pin_memory=pin_memory)
     if workers > 0:
         kw["persistent_workers"] = True
     return DataLoader(ds, **kw)
@@ -388,10 +392,12 @@ def train_classifier(run_name, mode, classes, splits, cfg, out_dir, meta_cols=()
     scaler, amp_ctx = _amp(device)
     best, best_ep, wait, hist, t0 = -1.0, 0, 0, [], time.time()
     ckpt = out_dir / "checkpoints" / f"{run_name}.pt"
+    non_blocking = dl["train"].pin_memory
     for ep in range(1, cfg["max_epochs"] + 1):
         model.train(); losses = []; te = time.time()
         for bi, (x, y) in enumerate(dl["train"]):
-            x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)
+            x = x.to(device, non_blocking=non_blocking)
+            y = y.to(device, non_blocking=non_blocking)
             with amp_ctx():
                 loss = crit(model(x), y)
             opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update()
