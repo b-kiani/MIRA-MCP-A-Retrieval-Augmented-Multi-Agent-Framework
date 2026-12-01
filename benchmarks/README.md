@@ -41,3 +41,7 @@ python benchmarks/package_mira_kvasir_verification.py
 ```
 
 These runners write their executed notebooks and results ZIPs to `outputs/`.
+
+## Held-out verification
+
+The [verification suite](verification/README.md) compares frozen checkpoints on paired test predictions, checks confidence calibration and rejection, audits segmentation failure tails, and replays the original test inputs across fixed image-corruption levels.
